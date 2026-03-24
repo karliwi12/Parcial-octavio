@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Contactos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header class="cabecera">
+    <h1 class="titulo-app">👥 Contactos</h1>
+    <p class="subtitulo"><span id="contadorPersonas">cargando...</span></p>
+  </header>
+
+  <!-- NAVEGACIÓN: botón para ir a la página de búsqueda -->
+  
+  <nav class="navegacion">
+    <a href="buscar.html" class="boton-nav">🔍 Ir a Buscar</a>
+  </nav>
+
+  <!-- Visible mientras fetch() espera a Spring Boot -->
+  <div id="mensajeCargando" class="mensaje-cargando">
+    ⏳ Conectando con la API...
+  </div>
+
+  <!-- Visible si Spring Boot no responde -->
+  <div id="mensajeError" class="mensaje-error oculto">
+    ❌ No se pudo conectar a la API.<br/>
+    Verifica que Spring Boot esté corriendo en el puerto 8080.
+  </div>
+
+  <!-- Ana: app.js llena este contenedor con las tarjetas -->
+  <main id="contenedorPersonas" class="contenedor-personas"></main>
+
+  <footer class="pie-pagina">
+    <p>API: <code>/api/personas</code> · Spring Boot MVC 🚀</p>
+    <p class="pie-autoras">Karla Andrea Martínez Ríos &amp; Ana María Sidray Cespedez</p>
+  </footer>
+
+  <!-- Solo cargamos el JS de la lista -->
+  <script src="lista.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscar Contacto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header class="cabecera">
+    <h1 class="titulo-app">🔍 Buscar</h1>
+    <p class="subtitulo">Busca un contacto</p>
+  </header>
+
+  <!-- NAVEGACIÓN: botón para volver a la lista -->
+  <!-- Ana: href="index.html" regresa a la página principal -->
+  <nav class="navegacion">
+    <a href="index.html" class="boton-nav boton-nav-secundario">← Volver a Lista</a>
+  </nav>
+
+  <!-- BUSCADOR CON BOTÓN -->
+  <div class="contenedor-busqueda">
+    <div class="fila-busqueda">
+      <input
+        type="text"
+        id="campoBusqueda"
+        class="campo-busqueda"
+        placeholder="Nombre o correo..."
+      />
+      <!-- Karla: onclick llama a buscar() en buscar.js -->
+      <button class="boton-buscar" onclick="buscar()">🔍 Buscar</button>
+    </div>
+
+    <!-- Aparece después de buscar para limpiar -->
+    <button id="botonLimpiar" class="boton-limpiar oculto" onclick="limpiarBusqueda()">
+      ✕ Limpiar
+    </button>
+  </div>
+
+  <!-- Mensaje inicial antes de buscar -->
+  <div id="mensajeInicial" class="mensaje-cargando">
+    💡 Escribe un nombre o correo y presiona Buscar.
+  </div>
+
+  <!-- Error de conexión con Spring Boot -->
+  <div id="mensajeError" class="mensaje-error oculto">
+    ❌ No se pudo conectar a la API.<br/>
+    Verifica que Spring Boot esté corriendo en el puerto 8080.
+  </div>
+
+  <!-- Ana: buscar.js pone aquí los resultados -->
+  <main id="contenedorResultados" class="contenedor-personas"></main>
+
+  <footer class="pie-pagina">
+    <p>API: <code>/api/personas</code> · Spring Boot MVC 🚀</p>
+    <p class="pie-autoras">Karla Andrea Martínez Ríos &amp; Ana María Sidray Cespedez</p>
+  </footer>
+
+  <!-- Solo cargamos el JS de la búsqueda -->
+  <script src="buscar.js"></script>
+
+</body>
+</html>
